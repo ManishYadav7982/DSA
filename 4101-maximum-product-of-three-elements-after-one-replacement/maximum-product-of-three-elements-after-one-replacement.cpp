@@ -7,13 +7,18 @@ public:
         vector<int > arr = nums ; 
 
         for(int i = 0 ; i < n ;i++){
-            if(arr[i] < 0 ) arr[i] = -arr[i] ; 
-        }
+            long long curr = arr[i] ;
+            if(curr < 0 ) curr = -curr ; 
 
-        sort(arr.begin() ,arr.end()) ; 
-        maxi = arr[n-1] ;
-        sec_maxi = arr[n-2] ; 
-       
+            if(curr > maxi ){
+                sec_maxi = maxi ;
+                maxi = curr ; 
+
+            } else{
+                sec_maxi = max(sec_maxi , curr) ; 
+            }
+
+        }
         return maxi * sec_maxi * 1e5 ; 
     }
 };
