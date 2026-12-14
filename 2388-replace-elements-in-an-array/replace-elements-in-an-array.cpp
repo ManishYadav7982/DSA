@@ -14,6 +14,7 @@ public:
             int sec = operations[i][1] ;
             
             int ind = mp[first] ;
+            nums[ind] = sec ; 
             mp.insert({sec , ind }) ; 
             mp.erase(first) ;
 
@@ -23,19 +24,10 @@ public:
         //     cout << i.first << i.second << endl ;
         // }
 
-        map<int , int > mpp ; // ind  , value 
-
-        for(auto i : mp ){
-            mpp.insert({i.second , i.first }) ; 
-        }
-        vector<int> ans ;
-
-        for(auto i : mpp){
-            ans.push_back(i.second) ; 
-        }
+        
 
 
-        return ans  ; 
+        return nums  ; 
         
     }
 };
