@@ -23,12 +23,12 @@ public:
         while(l <= r ){
             int mid = l+(r-l)/2 ;
             if(nums[mid] == target ) return mid ;
-            if(nums[l] <= nums[r] ) {
-                return BS(l , r, nums , target) ;
-            }
+            // if(nums[l] <= nums[r] ) {
+            //     return BS(l , r, nums , target) ;
+            // }
 
             else if(nums[mid]  >= nums[l]){
-                if( nums[l] <= target && nums[mid] >= target ){
+                if( nums[l] <= target && nums[mid] > target ){
                     r = mid  ;
                 }
                 else{
@@ -36,9 +36,9 @@ public:
                 }
             }
 
-           else  if(nums[mid ] <= nums[r] ){
+           else {
                 
-                if(target <= nums[r] && nums[mid] <= target){
+                if(target <= nums[r] && nums[mid] < target){
                     l = mid +1;
                 }
                 else {
