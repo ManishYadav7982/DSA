@@ -1,33 +1,43 @@
 class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums) {
-        int n= nums.size() ;
-        vector<vector<int>> ans ;
-        sort(nums.begin() , nums.end()) ;
-        for(int i=0;i<n-1;i++){
-            if(nums[i] > 0 ) break ;
-            if(i > 0 && nums[i] == nums[i-1 ]) continue ;
+        int n = nums.size() ;
 
-            int l = i+1 ;
-            int r = n- 1 ;
-            while(l < r){
-                int sum = nums[i] + nums[l] + nums[r] ;
+        sort(nums.begin() , nums.end());
 
-                if(sum== 0 ){
-                    vector<int > store = { nums[i] , nums[l] , nums[r]}; // order is imp becasue nums is sorted ;
-                    l++ , r--;
-                    ans.push_back(store);
-                    while(l < n && nums[l] == nums[l-1]) l++ ; // move l until l value is same 
-                    while(r < 0 && nums[r-1] == nums[r]) r-- ;// move r until r value is same 
+        map<int,vector<int> > mp ;
+        for(int i =0;i<n;i++){
+            mp[nums[i]].push_back(i) ;
+        }
 
-                }
-                else if(sum < 0 ) l++ ;
-                else r-- ;
+        for(auto ele : mp){
+            cout <<ele.first <<"----" ; 
+            for(auto it : ele.second){
+                cout << it <<' ' ; 
             }
+            cout <<endl ;
+        }
 
+        set<vector<int>> st ; 
+
+        for(int i =0;i<n;i++){
+            for(int j =i+1 ;j<n;j++){
+                int req = -nums[i]-nums[j] ;
+                if(mp.count(req)){
+                    vector<int> &arr =mp[req] ;
+                    int k = arr[arr.size() -1 ] ;
+                    if(k > j ){
+                        st.insert({nums[i] , nums[j] , nums[k]});
+                    }
+                }
+            }
+        }
+
+        vector<vector<int>> ans ;
+        for(auto it : st){
+            ans.push_back(it) ;
         }
 
         return ans ;
-        
     }
 };
